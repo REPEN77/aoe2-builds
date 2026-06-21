@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>25+2 Pop Fast Castle Light Cav Relic Control — Build Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f8f8f8; --border: #e8e8e8; --text: #111111; --text-soft: #555555; --text-muted: #888888;
+    --dark-age-accent: #3b5068; --dark-age-bg: #e8edf5;
+    --feudal-age-accent: #b06000; --feudal-age-bg: #fef3e2;
+    --castle-age-accent: #9b2335; --castle-age-bg: #fdecea;
+    --imperial-accent: #4a148c; --imperial-bg: #ede7f6;
+    --food: #c0392b; --wood: #6d4c2a; --gold: #b8860b; --stone: #607080;
+    --milestone-bg: #fffbe6; --milestone-border: #e6c200;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Hanken Grotesk', sans-serif; background: var(--bg); color: var(--text); padding: 32px 24px 48px; font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 860px; margin: 0 auto; }
+  .header { border-bottom: 2px solid var(--text); padding-bottom: 16px; margin-bottom: 24px; }
+  .title-block h1 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
+  .title-block .subtitle { font-size: 13px; color: var(--text-soft); margin-top: 4px; font-weight: 500; }
+  .meta-chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  .chip { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 100px; border: 1px solid; white-space: nowrap; text-transform: uppercase; letter-spacing: 0.4px; }
+  .chip-dark { background: var(--dark-age-bg); color: var(--dark-age-accent); border-color: var(--dark-age-accent); }
+  .chip-feudal { background: var(--feudal-age-bg); color: var(--feudal-age-accent); border-color: var(--feudal-age-accent); }
+  .chip-castle { background: var(--castle-age-bg); color: var(--castle-age-accent); border-color: var(--castle-age-accent); }
+  .chip-imperial { background: var(--imperial-bg); color: var(--imperial-accent); border-color: var(--imperial-accent); }
+  .chip-neutral { background: var(--surface); color: var(--text-soft); border-color: var(--border); }
+  .intro-box { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--castle-age-accent); border-radius: 6px; padding: 14px 16px; margin-bottom: 20px; font-size: 13px; color: var(--text-soft); line-height: 1.6; }
+  .intro-box strong { color: var(--text); }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-soft); font-weight: 500; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .age-section { margin-bottom: 20px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+  .age-header { display: flex; align-items: center; gap: 10px; padding: 10px 16px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .age-header.dark { background: var(--dark-age-accent); color: #fff; }
+  .age-header.feudal { background: var(--feudal-age-accent); color: #fff; }
+  .age-header.castle { background: var(--castle-age-accent); color: #fff; }
+  .age-header.imperial { background: var(--imperial-accent); color: #fff; }
+  .age-header .age-count { margin-left: auto; font-size: 11px; opacity: 0.8; font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); padding: 8px 16px; text-align: left; background: var(--surface); border-bottom: 1px solid var(--border); }
+  tbody tr { border-bottom: 1px solid var(--border); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:nth-child(even) td { background: #fafafa; }
+  tbody td { padding: 9px 16px; vertical-align: top; font-size: 13px; }
+  .col-vil { width: 70px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 15px; color: var(--text); white-space: nowrap; }
+  .col-task { width: 120px; }
+  .res { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; white-space: nowrap; margin-right: 2px; }
+  .res-food { background: #fdecea; color: var(--food); }
+  .res-wood { background: #f3ece4; color: var(--wood); }
+  .res-gold { background: #fdf8e1; color: var(--gold); }
+  .res-stone { background: #eef0f3; color: var(--stone); }
+  tr.milestone td { background: var(--milestone-bg) !important; border-left: 3px solid var(--milestone-border); font-weight: 600; color: #7a6000; }
+  .action-main { font-weight: 500; color: var(--text); }
+  .action-note { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+  .next-section { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 20px; }
+  .next-header { background: var(--castle-age-accent); color: #fff; padding: 10px 16px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.3px; }
+  .next-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .next-col { padding: 14px 16px; border-right: 1px solid var(--border); }
+  .next-col:last-child { border-right: none; }
+  .next-col h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 8px; color: var(--text); }
+  .next-col ul { list-style: none; padding: 0; }
+  .next-col ul li { font-size: 12px; color: var(--text-soft); padding: 3px 0; padding-left: 12px; position: relative; }
+  .next-col ul li::before { content: "›"; position: absolute; left: 0; color: var(--text-muted); font-weight: 700; }
+  .tips { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tip-card { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--surface); }
+  .tip-card h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 8px; color: var(--text); }
+  .tip-card ul { list-style: none; padding: 0; }
+  .tip-card ul li { font-size: 12px; color: var(--text-soft); padding: 3px 0; padding-left: 12px; position: relative; }
+  .tip-card ul li::before { content: "›"; position: absolute; left: 0; color: var(--text-muted); font-weight: 700; }
+  @media (max-width: 600px) { .tips { grid-template-columns: 1fr; } .next-body { grid-template-columns: 1fr; } body { padding: 16px 12px 32px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="title-block">
+      <h1>25+2 Pop Fast Castle Light Cav Relic Control</h1>
+      <div class="subtitle">Defensive late game strategy — Age of Empires II: Definitive Edition</div>
+    </div>
+    <div class="meta-chips">
+      <span class="chip chip-dark">Dark Age</span>
+      <span class="chip chip-feudal">Feudal Age</span>
+      <span class="chip chip-castle">Castle Age</span>
+      <span class="chip chip-imperial">Imperial Age</span>
+      <span class="chip chip-neutral">Franks · Huns · Magyars</span>
+      <span class="chip chip-neutral">Arena · Hideout · Gold Rush</span>
+    </div>
+  </div>
+
+  <div class="intro-box">
+    <strong>Goal:</strong> Fast Castle Age para controlar as 5 relíquias o mais cedo possível. Investimento mínimo em Light Cav + monks permite combinar boom económico com map control. Auto-win em late game se conseguires segurar as relíquias. Excelente em Arena, mas adapta-se a mapas defensivos como Hideout, Gold Rush, Yucatan.
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--food)"></div> Food</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--wood)"></div> Wood</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div> Gold</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--stone)"></div> Stone</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--milestone-border)"></div> Key milestone</div>
+  </div>
+
+  <!-- DARK AGE -->
+  <div class="age-section">
+    <div class="age-header dark">
+      <span>🏚 Dark Age</span>
+      <span class="age-count">25 Villagers • Target 11:20</span>
+    </div>
+    <table>
+      <thead><tr><th class="col-vil">Vils</th><th class="col-task">Task</th><th class="col-action">Action / Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="col-vil">1–6</td><td><span class="res res-food">Food</span></td><td><div class="action-main">6 vils para sheep</div></td></tr>
+        <tr><td class="col-vil">7–9</td><td><span class="res res-wood">Wood</span></td><td><div class="action-main">3 vils para wood</div><div class="action-note">Build Lumber Camp</div></td></tr>
+        <tr><td class="col-vil">10</td><td><span class="res res-food">Food</span></td><td><div class="action-main">Lure first boar</div></td></tr>
+        <tr><td class="col-vil">11</td><td><span class="res res-food">Food</span></td><td><div class="action-main">House + Mill on berries</div></td></tr>
+        <tr class="milestone"><td class="col-vil">Lure</td><td colspan="2"><span>🦌</span> Lure 3 deer com scout para o TC</td></tr>
+        <tr><td class="col-vil">12–14</td><td><span class="res res-food">Food</span></td><td><div class="action-main">3 vils para hunt + 2º boar</div></td></tr>
+        <tr><td class="col-vil">15–18</td><td><span class="res res-food">Food</span></td><td><div class="action-main">4 vils para berries + outra house</div></td></tr>
+        <tr><td class="col-vil">Seed</td><td><span class="res res-food">Food</span></td><td><div class="action-main">3 farms quando boars acabam</div></td></tr>
+        <tr><td class="col-vil">19–23</td><td><span class="res res-wood">Wood</span></td><td><div class="action-main">5 vils para wood (mesmo lumber camp)</div></td></tr>
+        <tr><td class="col-vil">24–25</td><td><span class="res res-gold">Gold</span></td><td><div class="action-main">2 vils para gold</div></td></tr>
+        <tr class="milestone"><td class="col-vil">Click up</td><td colspan="2"><span>🏳</span> Click Feudal Age — target 11:20</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FEUDAL AGE -->
+  <div class="age-section">
+    <div class="age-header feudal">
+      <span>⚔️ Feudal Age</span>
+      <span class="age-count">Buildings + Stable</span>
+    </div>
+    <table>
+      <thead><tr><th class="col-vil">Step</th><th class="col-task">Priority</th><th class="col-action">Action / Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="col-vil">Hunt</td><td><span class="res res-food">Food</span></td><td><div class="action-main">Vils de hunt para straggler trees</div></td></tr>
+        <tr><td class="col-vil">Buildings</td><td>Setup</td><td><div class="action-main">Barracks + Stable (2 vils) + Market (2 vils)</div></td></tr>
+        <tr><td class="col-vil">26–27</td><td><span class="res res-wood">Wood</span></td><td><div class="action-main">2 vils para wood</div></td></tr>
+        <tr class="milestone"><td class="col-vil">Click up</td><td colspan="2"><span>🏳</span> Click Castle Age — target 14:50</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CASTLE AGE -->
+  <div class="age-section">
+    <div class="age-header castle">
+      <span>🏰 Castle Age</span>
+      <span class="age-count">Relics + Light Cav Control</span>
+    </div>
+    <table>
+      <thead><tr><th class="col-vil">Step</th><th class="col-task">Priority</th><th class="col-action">Action / Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="col-vil">Research</td><td>Eco</td><td><div class="action-main">Double-Bit Axe + Horse Collar</div></td></tr>
+        <tr><td class="col-vil">Vils</td><td><span class="res res-food">Food</span></td><td><div class="action-main">4 vils dos buildings voltam para straggler trees</div><div class="action-note">Mais farms após Horse Collar</div></td></tr>
+        <tr><td class="col-vil">Army</td><td>Cavalry</td><td><div class="action-main">2–3 scouts mais (5–6 total)</div></td></tr>
+        <tr><td class="col-vil">Monastery</td><td>Religion</td><td><div class="action-main">Monastério imediatamente</div></td></tr>
+        <tr><td class="col-vil">Research</td><td>Eco</td><td><div class="action-main">Bow Saw</div></td></tr>
+        <tr class="milestone"><td class="col-vil">Relics</td><td colspan="2"><span>⛪</span> Patrulhar com Light Cav, monks pegam relíquias</td></tr>
+        <tr><td class="col-vil">TC</td><td>Boom</td><td><div class="action-main">2ª TC quando puderes</div></td></tr>
+        <tr><td class="col-vil">Optional</td><td>Upgrade</td><td><div class="action-main">Light Cav upgrade se oponente contesta</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- IMPERIAL AGE -->
+  <div class="age-section">
+    <div class="age-header imperial">
+      <span>👑 Imperial Age</span>
+      <span class="age-count">Boom + Relic Defense</span>
+    </div>
+    <table>
+      <thead><tr><th class="col-vil">Step</th><th class="col-task">Priority</th><th class="col-action">Action / Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="col-vil">TCs</td><td>Boom</td><td><div class="action-main">3ª e 4ª TC</div></td></tr>
+        <tr><td class="col-vil">Defense</td><td>Relics</td><td><div class="action-main">Mover relíquias para a base se ameaçadas</div></td></tr>
+        <tr><td class="col-vil">Army</td><td>Hussar</td><td><div class="action-main">Hussar upgrade + map control</div></td></tr>
+        <tr class="milestone"><td class="col-vil">Win</td><td colspan="2"><span>👑</span> 5 relíquias = late game garantido</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WHATS NEXT -->
+  <div class="next-section">
+    <div class="next-header">🚀 What's next — opções pós Castle</div>
+    <div class="next-body">
+      <div class="next-col">
+        <h4>Se oponente contesta relics</h4>
+        <ul>
+          <li>Mais Light Cav + monks</li>
+          <li>Light Cav upgrade prioridade</li>
+          <li>Patrulhar walls inimigas</li>
+        </ul>
+      </div>
+      <div class="next-col">
+        <h4>Se oponente é passive</h4>
+        <ul>
+          <li>3ª TC imediato + boom puro</li>
+          <li>Apanhar 5 relíquias chill</li>
+          <li>Late game com Paladin/Hussar</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips">
+    <div class="tip-card">
+      <h3>Key timings</h3>
+      <ul>
+        <li>Feudal Age: 11:20</li>
+        <li>Castle Age: 14:50</li>
+        <li>First relic: ~16:00</li>
+        <li>All 5 relics: ~19–20:00</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>Common mistakes</h3>
+      <ul>
+        <li>Não fazer monastério imediato</li>
+        <li>Esquecer scout patrol</li>
+        <li>Perder relíquias por má posição</li>
+        <li>Boom sem segurar relics primeiro</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>Strengths</h3>
+      <ul>
+        <li>Map control com baixo investimento</li>
+        <li>Late game auto-win</li>
+        <li>Match enemy boom com relic income</li>
+        <li>Flexível em vários mapas</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>Weaknesses</h3>
+      <ul>
+        <li>Push forte do oponente é perigoso</li>
+        <li>Precisa de tempo para escalar</li>
+        <li>Relics podem ser stolen</li>
+        <li>Requires patient play</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
